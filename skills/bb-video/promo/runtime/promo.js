@@ -1277,12 +1277,12 @@
   //   F.beat still works — two kinds of time on one clock: which word is being said, which beat
   function compose(o) {
     const aspect = new URLSearchParams(location.search).get('aspect') || o.aspect || '16:9';
-    const [W, H] = aspect === '9:16' ? [1080, 1920] : aspect === '1:1' ? [1080, 1080] : [1920, 1080];
+    const [W, H] = o.width && o.height ? [o.width, o.height] : aspect === '3:4' ? [1080, 1440] : aspect === '9:16' ? [1080, 1920] : aspect === '1:1' ? [1080, 1080] : [1920, 1080];
     const TL = window.TIMELINE, voiced = !!(TL && TL.lines && TL.lines.some((l) => !l.silence));
     const duration = Math.max(o.duration ?? 0, voiced ? TL.duration + (o.tail ?? 1.5) : 0);
     let F;
     EV.composition({
-      width: W, height: H, duration,
+      width: W, height: H, aspect, duration,
       build: async ({ stage, T }) => {
         // Animation libraries (SplitText etc.) measure by font at setup: load all declared fonts first (wait at most 12 s)
         await Promise.race([Promise.all([...document.fonts].map((f) => f.load().catch(() => {}))), new Promise((r) => setTimeout(r, 12000))]);

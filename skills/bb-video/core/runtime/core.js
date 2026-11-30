@@ -160,7 +160,7 @@
     // Aspect: when the page URL has ?aspect=9:16 (render.mjs --aspect 9:16) it is 1080×1920, 1:1 is 1080×1080; explicit width / height win.
     //   Boards (whiteboard / riso / ink) take their default size from this (EV.W / EV.H); write screen coordinates for both with EV.L(landscape value, portrait value)
     const asp = (typeof location !== 'undefined' && new URLSearchParams(location.search).get('aspect')) || opts.aspect || '16:9';
-    const [dw, dh] = asp === '9:16' ? [1080, 1920] : asp === '1:1' ? [1080, 1080] : [1920, 1080];
+    const [dw, dh] = asp === '3:4' ? [1080, 1440] : asp === '9:16' ? [1080, 1920] : asp === '1:1' ? [1080, 1080] : [1920, 1080];
     const width = opts.width || dw, height = opts.height || dh, fps = opts.fps || 30;
     EV.W = width; EV.H = height; EV.portrait = height > width; EV.aspect = asp;
     const T = timeline(window.TIMELINE);
